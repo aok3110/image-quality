@@ -1,0 +1,10 @@
+flask
+flask-cors
+flask-sqlalchemy
+gunicorn
+opencv-python-headless
+numpy
+scikit-learn
+scikit-image
+joblib
+pillow

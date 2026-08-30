@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelCheck — AI Image Quality &amp; Defect Detection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <span class="brand-name">PixelCheck</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="analyze">Analyze</button>
+      <button class="tab-btn" data-tab="history">History</button>
+    </nav>
+    <div class="health-pill" id="healthPill">
+      <span class="dot" id="healthDot"></span>
+      <span id="healthText">checking…</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="tab-analyze" class="tab-panel active">
+      <div class="grid">
+        <div class="panel upload-panel">
+          <h2>Upload an image</h2>
+          <div id="dropzone" class="dropzone">
+            <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.bmp,.webp,.tiff,.tif" hidden>
+            <div id="dropzoneEmpty" class="dz-empty">
+              <div class="dz-icon">⬆</div>
+              <p><strong>Click to choose</strong> or drag &amp; drop an image</p>
+              <p class="dz-sub">JPG, PNG, BMP, WEBP, TIFF — up to 15MB</p>
+            </div>
+            <img id="previewImg" class="dz-preview" hidden>
+          </div>
+          <div class="upload-actions">
+            <button id="analyzeBtn" class="btn primary" disabled>Analyze Image</button>
+            <button id="clearBtn" class="btn ghost" disabled>Clear</button>
+          </div>
+          <div id="uploadError" class="error-box" hidden></div>
+        </div>
+
+        <div class="panel result-panel">
+          <h2>Result</h2>
+          <div id="resultEmpty" class="result-empty">
+            Upload and analyze an image to see the quality assessment here.
+          </div>
+
+          <div id="resultLoading" class="result-loading" hidden>
+            <div class="spinner"></div>
+            <p>Analyzing image…</p>
+          </div>
+
+          <div id="resultContent" class="result-content" hidden>
+            <div class="score-row">
+              <div class="score-gauge">
+                <svg viewBox="0 0 120 70" class="gauge-svg">
+                  <path d="M10,65 A55,55 0 0,1 110,65" fill="none" stroke="var(--track)" stroke-width="10" stroke-linecap="round"/>
+                  <path id="gaugeArc" d="M10,65 A55,55 0 0,1 110,65" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"/>
+                </svg>
+                <div class="gauge-value">
+                  <span id="scoreValue">--</span>
+                  <span class="gauge-suffix">/100</span>
+                </div>
+              </div>
+              <div class="score-meta">
+                <div class="label-badge" id="labelBadge">--</div>
+                <div class="meta-line" id="metaLine"></div>
+                <div class="meta-line" id="confLine"></div>
+              </div>
+            </div>
+
+            <h3 class="section-title">Detected Issues</h3>
+            <div id="issuesList" class="issues-list"></div>
+
+            <h3 class="section-title">Image Statistics</h3>
+            <div id="statsGrid" class="stats-grid"></div>
+
+            <details class="method-details">
+              <summary>How this was determined</summary>
+              <p id="methodText"></p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-history" class="tab-panel">
+      <div class="panel history-panel">
+        <div class="history-header">
+          <h2>Analysis History</h2>
+          <div class="history-controls">
+            <select id="labelFilter">
+              <option value="">All labels</option>
+              <option value="ACCEPTABLE">Acceptable</option>
+              <option value="DEGRADED">Degraded</option>
+              <option value="DEFECTIVE">Defective</option>
+            </select>
+            <button id="refreshHistoryBtn" class="btn ghost small">Refresh</button>
+          </div>
+        </div>
+        <div id="historyEmpty" class="result-empty">No analyses yet.</div>
+        <div id="historyGrid" class="history-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="historyModal" class="modal" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <footer>
+    <span>Image Quality &amp; Defect Detection · Local hybrid CV/ML pipeline · No external AI APIs</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
